@@ -11,7 +11,7 @@ description: |
   The loop runs while the PR carries `s/autopilot-running`; removing the label ends it. Maintainers still decide whether anything is merged. See .github/docs/maui-expert-autopilot.md.
 
 imports:
-  - shared/gpt-6.2-sol.md
+  - shared/deepseek-flash.md
   - shared/threat-detection.md
   - uses: shared/pat_pool.md
     with:
@@ -1239,9 +1239,9 @@ permissions:
   issues: read
   pull-requests: read
 
-model: gpt-6.2-sol
+model: deepseek-flash
 models:
-  allowed: ["gpt-6.2-sol", "copilot/gpt-6.2-sol", "openai/gpt-6.2-sol", "github-copilot/gpt-6.2-sol"]
+  allowed: ["deepseek-flash", "openai/deepseek-flash", "copilot/deepseek-flash", "github-copilot/deepseek-flash"]
 engine:
   id: copilot
   # Without these the CLI asks to approve each AzDO URL; with --no-ask-user that denies the request, so
@@ -1251,8 +1251,10 @@ engine:
   env:
     # gh-aw uses engine env references to add custom jobs to detection.needs.
     MAUI_AUTOPILOT_TARGET_PR: ${{ needs.publication_context.outputs.pr_number }}
-    # GPT-6.2 Sol is served only over the Responses API.
-    COPILOT_PROVIDER_WIRE_API: responses
+    # DeepSeek BYOK for the Copilot utility model (agent and threat detection).
+    COPILOT_PROVIDER_BASE_URL: https://api.deepseek.com/v1
+    COPILOT_PROVIDER_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+    COPILOT_PROVIDER_WIRE_API: completions
     # The fix runs dotnet in a worktree; skip first-run setup and telemetry.
     DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
     DOTNET_NOLOGO: "1"
